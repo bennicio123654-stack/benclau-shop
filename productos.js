@@ -3,6 +3,7 @@
 // precioArs / antesArs: pesos para Argentina (si falta, se convierte desde dólares)
 // regiones: dónde se muestra el producto (AR, US, EU)
 // proveedor: de dónde sale (solo para vos, no se muestra en la tienda)
+// fotos: lista de fotos en la carpeta fotos/, ej: fotos: ["fotos/yara-1.jpg", "fotos/yara-2.jpg"]. Sin fotos se muestra el dibujo.
 window.PRODUCTOS = [
   // ---------- PERFUMES (solo Argentina: proveedor local con factura de importación) ----------
   {

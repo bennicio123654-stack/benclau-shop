@@ -97,6 +97,10 @@ const art = (k, c) => {
   return s + (d[k] || d.lampara) + '</svg>';
 };
 
+// ---------- fotos ----------
+// Si el producto tiene "fotos", muestra la primera; si no, el dibujo.
+const img = p => p.fotos && p.fotos.length ? `<img class="photo" src="${esc(p.fotos[0])}" alt="${esc(p.nombre[lang])}" loading="lazy">` : art(p.dibujo, p.color);
+
 // ---------- render ----------
 const name = p => esc(p.nombre[lang]);
 const envio = () => C.envio[region][lang];
@@ -129,7 +133,7 @@ const renderFilters = () => {
 const renderGrid = () => {
   $('#grid').innerHTML = P().filter(p => filter === 'all' || p.categoria === filter).map(p => `
     <article class="card">
-      <button class="pic" data-open="${esc(p.id)}" aria-label="${name(p)}">${art(p.dibujo, p.color)}</button>
+      <button class="pic" data-open="${esc(p.id)}" aria-label="${name(p)}">${img(p)}</button>
       <div class="body">
         <h3>${name(p)}</h3>
         ${priceRow(p)}
@@ -143,7 +147,7 @@ const renderCart = () => {
   const L = lines();
   $('#count').textContent = L.reduce((s, l) => s + l.q, 0);
   $('#items').innerHTML = L.length ? L.map(l => `
-    <div class="item"><div class="mini">${art(l.p.dibujo, l.p.color)}</div>
+    <div class="item"><div class="mini">${img(l.p)}</div>
       <div><strong>${name(l.p)}</strong>${l.talle ? ` · ${t('talle')} ${esc(l.talle)}` : ''}<br><span style="white-space:nowrap">${money(l.p)}</span></div>
       <div class="qty"><button data-q="${esc(l.k)}" data-d="-1" aria-label="-">−</button><span>${l.q}</span><button data-q="${esc(l.k)}" data-d="1" aria-label="+">+</button></div>
     </div>`).join('') : `<p class="empty">${t('empty')}</p>`;
@@ -163,7 +167,8 @@ const open = id => { ['#cart', '#check', '#detail'].forEach(s => $(s).classList.
 const add = (id, talle) => { const k = talle ? id + '|' + talle : id; cart[k] = (cart[k] || 0) + 1; renderCart(); toast(t('added')); };
 const showDetail = id => {
   const p = P().find(x => x.id === id); if (!p) return;
-  $('#detail').innerHTML = `<div class="pic">${art(p.dibujo, p.color)}</div><div class="in">
+  const fotos = p.fotos || [];
+  $('#detail').innerHTML = `${fotos.length > 1 ? `<div class="gal">${fotos.map((f, i) => `<img src="${esc(f)}" alt="${name(p)} ${i + 1}">`).join('')}</div>` : `<div class="pic">${img(p)}</div>`}<div class="in">
     <h2>${name(p)}</h2>${priceRow(p)}
     <p style="margin:0">${esc(p.desc[lang])}</p><p class="note" style="margin:0">${esc(envio())}</p>
     ${sizeSel(p)}<button class="add" data-add="${esc(p.id)}">${t('add')}</button>
