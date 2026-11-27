@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benclau Shop</title>
+<meta name="description" content="Tienda online con envíos a Argentina, Estados Unidos y Europa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: alegre y confiable, como una tienda de barrio que manda paquetes al mundo
+IDEA: la etiqueta de envío de un paquete de cartón (sellos, rutas, código)
+PICTURE: pila de cajas kraft con la ruta AR · US · EU dibujada encima
+COLOUR and TYPE: kraft #c98f55 dominante, tinta #1b1712, azul sello #1f4fff; Archivo 800 + Inter
+LAYOUT: barra superior, banda kraft con título y dibujo, catálogo en grilla, carrito lateral
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15120e);--ink:light-dark(#1b1712,#f4ede4);--soft:light-dark(#6b6257,#b5aa9c);
+--kraft:light-dark(#c98f55,#8a5d33);--kraft2:light-dark(#e7c49c,#5e3f22);--paper:light-dark(#faf4ec,#211c16);
+--blue:light-dark(#1f4fff,#7f9bff);--line:light-dark(#e6dccf,#3a3128);--card:light-dark(#ffffff,#1c1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 22px Archivo,sans-serif;display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none;color:inherit}
+.logo svg{width:30px;height:30px}
+.sel{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;font-size:15px}
+.cartbtn{height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);padding:0 16px;font-weight:600;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:var(--blue);color:#fff;border-radius:99px;min-width:22px;padding:0 6px;font-size:13px}
+
+/* portada */
+.hero{background:var(--kraft);color:#1b1712}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{font-size:17px;max-width:46ch;margin:14px 0 22px}
+.cta{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:12px;background:#1b1712;color:#fff;font-weight:600;text-decoration:none}
+.stamps{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.stamp{border:2px dashed #1b1712;border-radius:8px;padding:4px 10px;font:700 13px Archivo,sans-serif}
+.heroart{width:100%;height:auto;max-height:380px}
+
+/* catálogo */
+.cat h2{font-size:32px;margin-bottom:6px}
+.cat .sub{color:var(--soft);margin:0 0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{height:40px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 16px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--paper);border:0;padding:0}
+.card .pic svg{width:62%;height:auto}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}
+.price{display:flex;gap:8px;align-items:baseline;white-space:nowrap;margin-top:auto}
+.price strong{font:800 22px Archivo,sans-serif}
+.price s{color:var(--soft);font-size:14px}
+.off{color:var(--blue);font-weight:600;font-size:13px}
+.add{height:44px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;margin-top:8px}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+
+/* confianza y preguntas */
+.trust{background:var(--paper)}
+.trust .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trust h3{font-size:19px;margin-bottom:4px}
+.trust p{margin:0;color:var(--soft)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--soft);margin:8px 0 0}
+footer{background:#1b1712;color:#e9dfd2;font-size:14px}
+footer a{color:#fff}footer p{margin:0 0 10px}
+.regret{border:1px solid #4a4036;border-radius:12px;padding:14px;margin:14px 0;max-width:620px}.regret p{margin:6px 0 10px;color:#cfc3b4}
+.rbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:#1b1712!important;font-weight:600;text-decoration:none}
+html{scroll-padding-top:72px}
+
+/* paneles */
+.shade{position:fixed;inset:0;background:#0008;z-index:40;display:none}
+.shade.on{display:block}
+.panel{position:fixed;z-index:50;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
+.panel.on{transform:none}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.panel header h2{font-size:24px}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:26px}
+.items{flex:1;overflow:auto;padding:8px 16px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .mini{width:56px;height:56px;border-radius:10px;background:var(--paper);display:grid;place-items:center}
+.item .mini svg{width:40px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.empty{text-align:center;color:var(--soft);padding:40px 10px}
+.foot{padding:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font:800 20px Archivo,sans-serif}
+.big{height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px}
+.big.alt{background:var(--blue);color:#fff}
+.big:disabled{opacity:.4}
+form{display:grid;gap:12px;padding:16px;overflow:auto;flex:1}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+input,textarea,select.f{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+textarea{height:80px;padding:10px 12px}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:500}
+.pay input{height:20px;width:20px}
+.msg{background:var(--paper);border-radius:10px;padding:12px;font-size:14px;white-space:pre-wrap}
+.modal{position:fixed;z-index:60;inset:auto 0 0 0;margin:auto;max-width:560px;background:var(--bg);border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;transform:translateY(110%);transition:transform .25s}
+.modal.on{transform:none}
+.modal .pic{background:var(--paper);display:grid;place-items:center;padding:24px}
+.modal .pic svg{width:46%}
+.modal .in{padding:18px 20px 24px;display:grid;gap:10px}
+.modal h2{font-size:28px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:760px){
+ .logo{flex-basis:100%}.top .sel{flex:1;font-size:14px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .heroart{order:2;max-height:260px}
+ .trust .wrap{grid-template-columns:minmax(0,1fr)}
+ .modal{border-radius:18px 18px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.panel,.modal{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10 16 4l12 6v13l-12 6-12-6z" fill="#c98f55"/><path d="M4 10l12 6 12-6M16 16v13" stroke="#1b1712" stroke-width="2" fill="none"/></svg><span data-name>Benclau Shop</span></a>
+  <select class="sel" id="region" aria-label="País y moneda">
+    <option value="AR">Argentina (ARS)</option><option value="US">EE.UU. (USD)</option><option value="EU">Europa (EUR)</option>
+  </select>
+  <select class="sel" id="lang" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option></select>
+  <button class="cartbtn" id="opencart"><span data-t="cart">Carrito</span> <b id="count">0</b></button>
+</div></div>
+
+<section class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <h1 id="h1">Perfumes, ropa y más, directo a tu puerta</h1>
+    <p data-t="hp">Perfumes originales, ropa para todos los días y cosas útiles, enviados directo desde el proveedor y con seguimiento.</p>
+    <a class="cta" href="#catalogo" data-t="see">Ver productos</a>
+    <div class="stamps"><span class="stamp">AR</span><span class="stamp">US</span><span class="stamp">EU</span><span class="stamp" data-t="track">Con seguimiento</span></div>
+  </div>
+  <svg class="heroart" viewBox="0 0 520 380" role="img" aria-label="Pila de paquetes con la ruta Argentina, Estados Unidos y Europa">
+    <defs>
+      <g id="box"><path d="M0 30 70 0l70 30v80l-70 30-70-30z" fill="#e7c49c"/><path d="M70 60v80l70-30V30z" fill="#a8723f"/><path d="M0 30l70 30 70-30L70 0z" fill="#f3dcbf"/><path d="M35 15l70 30v22" stroke="#fff" stroke-width="8" fill="none" opacity=".55"/></g>
+    </defs>
+    <ellipse cx="260" cy="350" rx="210" ry="22" fill="#1b1712" opacity=".18"/>
+    <use href="#box" transform="translate(110 210)"/>
+    <use href="#box" transform="translate(250 210)"/>
+    <use href="#box" transform="translate(180 120) scale(1.05)"/>
+    <path d="M60 90C140 10 300 0 360 60s110 40 130 10" stroke="#1f4fff" stroke-width="4" stroke-dasharray="10 9" fill="none"/>
+    <g font-family="Archivo,sans-serif" font-weight="800" font-size="20">
+      <circle cx="60" cy="90" r="24" fill="#1f4fff"/><text x="60" y="97" fill="#fff" text-anchor="middle">AR</text>
+      <circle cx="300" cy="30" r="24" fill="#1b1712"/><text x="300" y="37" fill="#fff" text-anchor="middle">US</text>
+      <circle cx="490" cy="70" r="24" fill="#1b1712"/><text x="490" y="77" fill="#fff" text-anchor="middle">EU</text>
+    </g>
+  </svg>
+</div></section>
+
+<section class="band cat" id="catalogo"><div class="wrap">
+  <h2 data-t="cat">Productos</h2>
+  <p class="sub" id="shipline"></p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band trust"><div class="wrap">
+  <div><h3 data-t="t1">Envío con seguimiento</h3><p data-t="t1p">Te pasamos el código para que sigas tu paquete hasta tu casa.</p></div>
+  <div><h3 data-t="t2">Pago seguro</h3><p data-t="t2p">Pagás por transferencia o Mercado Pago en Argentina, o con PayPal en el resto del mundo. Nunca vemos los datos de tu tarjeta.</p></div>
+  <div><h3 data-t="t3">Atención por WhatsApp</h3><p data-t="t3p">Una persona real te responde antes y después de la compra.</p></div>
+</div></section>
+
+<section class="band faq"><div class="wrap" style="max-width:760px">
+  <h2 style="font-size:32px;margin-bottom:8px" data-t="faq">Preguntas frecuentes</h2>
+  <details><summary data-t="q1">¿Cuánto tarda en llegar?</summary><p id="a1"></p></details>
+  <details><summary data-t="q2">¿Puedo devolver un producto?</summary><p data-t="a2">Sí. Mirá la política de cambios y devoluciones más abajo. Escribinos y lo resolvemos.</p></details>
+  <details id="q3"><summary data-t="q3">¿Los perfumes son originales?</summary><p data-t="a3">Sí. Vienen de un distribuidor local con factura de importación. Los perfumes se venden solo en Argentina.</p></details>
+  <details><summary data-t="q4">¿Cómo pago?</summary><p data-t="a4">Al finalizar el pedido elegís transferencia o Mercado Pago (Argentina), o PayPal (Estados Unidos y Europa). También podés confirmar por WhatsApp.</p></details>
+</div></section>
+
+<section class="band faq" id="legales"><div class="wrap" style="max-width:760px">
+  <h2 style="font-size:32px;margin-bottom:8px" data-t="legal">Legales</h2>
+  <div id="legales-list"></div>
+</div></section>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<div class="shade" id="shade"></div>
+
+<aside class="panel" id="cart" aria-label="Carrito">
+  <header><h2 data-t="cart">Carrito</h2><button class="x" data-close aria-label="Cerrar">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="foot"><div class="total"><span data-t="total">Total</span><span id="total"></span></div>
+    <button class="big alt" id="tocheck" data-t="buy">Finalizar compra</button></div>
+</aside>
+
+<aside class="panel" id="check" aria-label="Finalizar compra">
+  <header><h2 data-t="buy">Finalizar compra</h2><button class="x" data-close aria-label="Cerrar">×</button></header>
+  <form id="form" novalidate>
+    <label><span data-t="fname">Nombre y apellido</span><input id="f-nombre" autocomplete="name" required></label>
+    <label><span data-t="femail">Email</span><input id="f-email" type="email" autocomplete="email" required></label>
+    <label><span data-t="fphone">Teléfono</span><input id="f-tel" type="tel" autocomplete="tel"></label>
+    <label><span data-t="faddr">Dirección completa (calle, número, ciudad, código postal, país)</span><textarea id="f-dir" autocomplete="street-address" required></textarea></label>
+    <div class="pay" id="pay"></div>
+    <div class="total"><span data-t="total">Total</span><span id="total2"></span></div>
+    <button class="big alt" type="submit" data-t="confirm">Confirmar pedido</button>
+    <div id="result"></div>
+  </form>
+</aside>
+
+<div class="modal" id="detail" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="productos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
