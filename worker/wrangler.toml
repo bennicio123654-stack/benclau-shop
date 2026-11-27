@@ -1,0 +1,15 @@
+name = "benclau-motor"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_URL = "https://bennicio123654-stack.github.io/benclau-shop/"
+SITE_ORIGIN = "https://bennicio123654-stack.github.io"
+MP_MODO = "prueba"
+CJ_PAYTYPE = "3"
+
+[[kv_namespaces]]
+binding = "PEDIDOS"
+id = "PENDIENTE"
+# Secretos (se cargan con `wrangler secret put`, nunca en este archivo):
+# MP_ACCESS_TOKEN, CJ_API_KEY, ADMIN_KEY
