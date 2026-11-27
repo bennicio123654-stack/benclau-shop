@@ -9,18 +9,17 @@ const store = {
 
 // ---------- textos ----------
 const T = {
-  en: { cart:"Cart", hp:"Original fragrances, everyday clothing and useful things, shipped straight from the supplier with tracking.",
+  en: { cart:"Cart", hp:"Everyday clothing, tech and useful things, shipped straight from the supplier with tracking.",
     see:"Shop now", track:"Tracked", cat:"Products",
     t1:"Tracked shipping", t1p:"You get a code to follow your parcel to your door.",
     t2:"Secure payment", t2p:"Pay by transfer or Mercado Pago in Argentina, or PayPal anywhere else. We never see your card details.",
     t3:"WhatsApp support", t3p:"A real person answers before and after your purchase.",
     faq:"FAQ", q1:"How long does delivery take?", q2:"Can I return a product?",
     a2:"Yes. See the returns policy below. Message us and we'll fix it.",
-    q3:"Are the perfumes original?", a3:"Yes. They come from a local distributor with an import invoice. Perfumes are only sold in Argentina.",
     q4:"How do I pay?", a4:"At checkout choose bank transfer or Mercado Pago (Argentina) or PayPal (US and Europe). You can also confirm on WhatsApp.",
     legal:"Legal", total:"Total", buy:"Checkout", fname:"Full name", femail:"Email", fphone:"Phone",
     faddr:"Full address (street, number, city, postcode, country)", confirm:"Place order",
-    add:"Add to cart", added:"Added to cart", empty:"Your cart is empty.", all:"All", hogar:"Home", viaje:"Travel", tecnologia:"Tech", perfumes:"Fragrances", ropa:"Clothing", talle:"Size",
+    add:"Add to cart", added:"Added to cart", empty:"Your cart is empty.", all:"All", hogar:"Home", viaje:"Travel", tecnologia:"Tech", ropa:"Clothing", talle:"Size",
     cvu:"Bank transfer to CVU", mp:"Mercado Pago (card)", pp:"PayPal", wa:"Confirm on WhatsApp", missing:"Please fill in name, email and address.",
     sent:"Order ready. Here is the summary:", copy:"Copy summary", copied:"Copied",
     paycvu:"Transfer the total to this CVU and send the receipt on WhatsApp with your order number:",
@@ -28,7 +27,7 @@ const T = {
     open:"Pay now", openwa:"Send on WhatsApp", contact:"Contact", rights:"All rights reserved.",
     regret:"Cancellation button", regretp:"You can cancel your purchase within 10 calendar days of receiving it. Send us your order number and we'll give you a tracking code within 24 hours.",
     regretbtn:"Cancel my purchase on WhatsApp", consumer:"Consumer protection: file a complaint here" },
-  es: { add:"Agregar al carrito", added:"Agregado al carrito", empty:"Tu carrito está vacío.", all:"Todo", hogar:"Hogar", viaje:"Viaje", tecnologia:"Tecnología", perfumes:"Perfumes", ropa:"Ropa", talle:"Talle",
+  es: { add:"Agregar al carrito", added:"Agregado al carrito", empty:"Tu carrito está vacío.", all:"Todo", hogar:"Hogar", viaje:"Viaje", tecnologia:"Tecnología", ropa:"Ropa", talle:"Talle",
     cvu:"Transferencia a CVU", mp:"Mercado Pago (tarjeta)", pp:"PayPal", wa:"Confirmar por WhatsApp", missing:"Completá nombre, email y dirección.",
     sent:"Pedido listo. Este es el resumen:", copy:"Copiar resumen", copied:"Copiado",
     paycvu:"Transferí el total a este CVU y mandanos el comprobante por WhatsApp con tu número de pedido:",
@@ -44,13 +43,13 @@ const t = k => (lang === 'en' ? T.en[k] : (T.es[k] || ES[k])) || ES[k] || k;
 const LEGAL = {
   es: [
     ["Términos y condiciones", `Benclau Shop vende productos nuevos que despacha el proveedor directamente a tu domicilio. Los precios están expresados en la moneda elegida e incluyen impuestos y envío. El pedido queda confirmado cuando se acredita el pago. Si un producto se queda sin stock después de tu compra, te avisamos y te devolvemos el 100% de lo pagado. Las imágenes son ilustrativas.`],
-    ["Envíos", `Argentina: ${C.envio.AR.es} Estados Unidos: ${C.envio.US.es} Europa: ${C.envio.EU.es} Te mandamos el código de seguimiento por WhatsApp o email cuando sale el paquete. Los perfumes se venden y envían solo dentro de Argentina.`],
-    ["Cambios y devoluciones", `Argentina: tenés derecho a arrepentirte de la compra dentro de los 10 días corridos desde que recibís el producto (art. 34 de la Ley 24.240), sin costo para vos. El producto tiene que estar sin uso y en su empaque; los perfumes, con el celofán sin abrir. Cambios de talle: 30 días. Si un producto llega fallado o dañado, lo cambiamos o te devolvemos el dinero. Unión Europea: 14 días de desistimiento desde la entrega. Estados Unidos: 30 días para devoluciones. Para iniciar un cambio o devolución escribinos por WhatsApp.`],
+    ["Envíos", `Argentina: ${C.envio.AR.es} Estados Unidos: ${C.envio.US.es} Europa: ${C.envio.EU.es} Te mandamos el código de seguimiento por WhatsApp o email cuando sale el paquete.`],
+    ["Cambios y devoluciones", `Argentina: tenés derecho a arrepentirte de la compra dentro de los 10 días corridos desde que recibís el producto (art. 34 de la Ley 24.240), sin costo para vos. El producto tiene que estar sin uso y en su empaque. Cambios de talle: 30 días. Si un producto llega fallado o dañado, lo cambiamos o te devolvemos el dinero. Unión Europea: 14 días de desistimiento desde la entrega. Estados Unidos: 30 días para devoluciones. Para iniciar un cambio o devolución escribinos por WhatsApp.`],
     ["Privacidad", `Usamos tus datos (nombre, email, teléfono y dirección) solo para procesar y entregar tu pedido; los compartimos únicamente con el proveedor y la empresa de correo. No los vendemos ni los usamos para publicidad de terceros. Podés pedir verlos, corregirlos o borrarlos escribiéndonos (Ley 25.326 en Argentina; RGPD en la Unión Europea). El carrito se guarda solo en tu navegador.`]
   ],
   en: [
     ["Terms and conditions", `Benclau Shop sells new products shipped by the supplier straight to your address. Prices are shown in the selected currency and include taxes and shipping. Your order is confirmed once payment is received. If an item goes out of stock after you buy it, we let you know and refund 100%. Images are for illustration.`],
-    ["Shipping", `Argentina: ${C.envio.AR.en} United States: ${C.envio.US.en} Europe: ${C.envio.EU.en} We send the tracking code by WhatsApp or email once your parcel ships. Perfumes are only sold and shipped within Argentina.`],
+    ["Shipping", `Argentina: ${C.envio.AR.en} United States: ${C.envio.US.en} Europe: ${C.envio.EU.en} We send the tracking code by WhatsApp or email once your parcel ships.`],
     ["Returns and exchanges", `European Union: 14-day right of withdrawal from delivery. United States: 30 days for returns. Argentina: 10 calendar days to cancel from delivery (Law 24.240, art. 34), free of charge. Items must be unused and in their packaging. Size exchanges: 30 days. If an item arrives faulty or damaged, we replace it or refund you. Message us on WhatsApp to start a return.`],
     ["Privacy", `We use your data (name, email, phone and address) only to process and deliver your order, and share it only with the supplier and the carrier. We never sell it or use it for third-party advertising. You can ask to see, correct or delete it by messaging us (GDPR in the European Union; Law 25.326 in Argentina). Your cart is stored only in your browser.`]
   ]
@@ -114,7 +113,6 @@ const renderStatic = () => {
   document.querySelectorAll('[data-name]').forEach(n => n.textContent = C.nombre);
   $('#h1').textContent = C.lema[lang]; document.title = C.nombre;
   $('#shipline').textContent = envio(); $('#a1').textContent = envio();
-  $('#q3').hidden = region !== 'AR';
   $('#region').value = region; $('#lang').value = lang;
   $('#legales-list').innerHTML = LEGAL[lang].map(([h, b]) => `<details><summary>${esc(h)}</summary><p>${esc(b)}</p></details>`).join('');
   const contact = [C.whatsapp && `WhatsApp: +${esc(C.whatsapp)}`, C.email && `Email: ${esc(C.email)}`].filter(Boolean).join(' · ');

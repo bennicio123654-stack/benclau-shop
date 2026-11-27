@@ -2,7 +2,7 @@
 // Este es el único archivo que hace falta tocar para personalizarla.
 window.CONFIG = {
   nombre: "Benclau Shop",
-  lema: { es: "Perfumes, ropa y más, directo a tu puerta", en: "Fragrances, clothing and more, straight to your door" },
+  lema: { es: "Ropa, tecnología y más, directo a tu puerta", en: "Clothing, tech and more, straight to your door" },
 
   // WhatsApp con código de país, sin + ni espacios
   whatsapp: "5493814629175",
