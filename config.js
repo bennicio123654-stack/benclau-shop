@@ -21,11 +21,11 @@ window.CONFIG = {
   tipoCambio: { ARS: 1450, EUR: 0.93 },
 
   envio: {
-    AR: { es: "Envío gratis a todo el país por OCA, Andreani o Correo Argentino. Llega en 3 a 7 días hábiles con seguimiento.",
-          en: "Free shipping nationwide. Arrives in 3–7 business days with tracking." },
-    US: { es: "Envío gratis desde depósitos en EE.UU. Llega en 3 a 8 días hábiles con seguimiento.",
-          en: "Free shipping from US warehouses. Arrives in 3–8 business days with tracking." },
-    EU: { es: "Envío gratis desde depósitos en Europa. Llega en 4 a 10 días hábiles con seguimiento.",
-          en: "Free shipping from European warehouses. Arrives in 4–10 business days with tracking." }
+    AR: { es: "Envío internacional gratis con seguimiento. Llega en 15 a 45 días hábiles.",
+          en: "Free international shipping with tracking. Arrives in 15–45 business days." },
+    US: { es: "Envío gratis con seguimiento. Llega en 7 a 13 días hábiles.",
+          en: "Free tracked shipping. Arrives in 7–13 business days." },
+    EU: { es: "Envío gratis con seguimiento. Llega en 7 a 15 días hábiles.",
+          en: "Free tracked shipping. Arrives in 7–15 business days." }
   }
 };

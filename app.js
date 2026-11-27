@@ -19,7 +19,7 @@ const T = {
     q4:"How do I pay?", a4:"At checkout choose bank transfer or Mercado Pago (Argentina) or PayPal (US and Europe). You can also confirm on WhatsApp.",
     legal:"Legal", total:"Total", buy:"Checkout", fname:"Full name", femail:"Email", fphone:"Phone",
     faddr:"Full address (street, number, city, postcode, country)", confirm:"Place order",
-    add:"Add to cart", added:"Added to cart", empty:"Your cart is empty.", all:"All", hogar:"Home", viaje:"Travel", tecnologia:"Tech", ropa:"Clothing", talle:"Size",
+    add:"Add to cart", added:"Added to cart", empty:"Your cart is empty.", all:"All", hogar:"Home", viaje:"Travel", tecnologia:"Tech", ropa:"Clothing", talle:"Size", color:"Color", nostock:"That combination is not available",
     cvu:"Bank transfer to CVU", mp:"Mercado Pago (card)", pp:"PayPal", wa:"Confirm on WhatsApp", missing:"Please fill in name, email and address.",
     sent:"Order ready. Here is the summary:", copy:"Copy summary", copied:"Copied",
     paycvu:"Transfer the total to this CVU and send the receipt on WhatsApp with your order number:",
@@ -27,7 +27,7 @@ const T = {
     open:"Pay now", openwa:"Send on WhatsApp", contact:"Contact", rights:"All rights reserved.",
     regret:"Cancellation button", regretp:"You can cancel your purchase within 10 calendar days of receiving it. Send us your order number and we'll give you a tracking code within 24 hours.",
     regretbtn:"Cancel my purchase on WhatsApp", consumer:"Consumer protection: file a complaint here" },
-  es: { add:"Agregar al carrito", added:"Agregado al carrito", empty:"Tu carrito está vacío.", all:"Todo", hogar:"Hogar", viaje:"Viaje", tecnologia:"Tecnología", ropa:"Ropa", talle:"Talle",
+  es: { add:"Agregar al carrito", added:"Agregado al carrito", empty:"Tu carrito está vacío.", all:"Todo", hogar:"Hogar", viaje:"Viaje", tecnologia:"Tecnología", ropa:"Ropa", talle:"Talle", color:"Color", nostock:"Esa combinación no está disponible",
     cvu:"Transferencia a CVU", mp:"Mercado Pago (tarjeta)", pp:"PayPal", wa:"Confirmar por WhatsApp", missing:"Completá nombre, email y dirección.",
     sent:"Pedido listo. Este es el resumen:", copy:"Copiar resumen", copied:"Copiado",
     paycvu:"Transferí el total a este CVU y mandanos el comprobante por WhatsApp con tu número de pedido:",
@@ -61,14 +61,14 @@ const guessRegion = () => { const l = (navigator.language || '').toLowerCase();
   if (/^(de|fr|it|pt|nl)|-es$|-de$|-fr$|-it$/.test(l)) return 'EU'; return 'AR'; };
 let region = store.get('region', guessRegion());
 let lang = store.get('lang', (navigator.language || 'es').startsWith('en') ? 'en' : 'es');
-let cart = store.get('cart', {});
+let cart = store.get('cart2', {});
 let filter = 'all';
 const CUR = { AR:'ARS', US:'USD', EU:'EUR' };
 const P = () => ALL.filter(p => !p.regiones || p.regiones.includes(region));
 
 const val = (p, k) => {
   if (region === 'AR') return p[k + 'Ars'] != null ? p[k + 'Ars'] : (p[k] ? Math.round(p[k] * C.tipoCambio.ARS / 100) * 100 : 0);
-  if (region === 'EU') return p[k] ? Math.round(p[k] * C.tipoCambio.EUR) - 0.01 : 0;
+  if (region === 'EU') return p[k + 'Eur'] != null ? p[k + 'Eur'] : (p[k] ? Math.round(p[k] * C.tipoCambio.EUR) - 0.01 : 0);
   return p[k] || 0;
 };
 const fmt = v => {
@@ -103,7 +103,12 @@ const img = p => p.fotos && p.fotos.length ? `<img class="photo" src="${esc(p.fo
 // ---------- render ----------
 const name = p => esc(p.nombre[lang]);
 const envio = () => C.envio[region][lang];
-const sizeSel = p => p.talles ? `<label style="font-size:13px">${t('talle')}<select class="sel" data-size>${p.talles.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : '';
+// Selectores de opciones (color / talle) a partir de las variantes de CJ
+const optVals = (p, i) => [...new Set(Object.keys(p.variantes || {}).map(k => k.split('|')[i]))];
+const sizeSel = p => !p.opciones ? '' : `<div class="opts">${p.opciones.map((o, i) =>
+  `<label>${t(o)}<select class="sel" data-opt="${i}">${optVals(p, i).map(x => `<option>${esc(x)}</option>`).join('')}</select></label>`).join('')}</div>`;
+const chosen = (box, p) => p.opciones ? p.opciones.map((o, i) => box.querySelector(`[data-opt="${i}"]`).value).join('|') : '';
+const varLabel = v => v ? v.split('|').join(' · ') : '';
 const priceRow = p => `<div class="price"><strong>${money(p)}</strong>${val(p, 'antes') ? `<s>${money(p, 'antes')}</s><span class="off">-${Math.round((1 - val(p, 'precio') / val(p, 'antes')) * 100)}%</span>` : ''}</div>`;
 const waLink = text => C.whatsapp ? `https://wa.me/${encodeURIComponent(C.whatsapp)}?text=${encodeURIComponent(text)}` : '';
 
@@ -139,19 +144,19 @@ const renderGrid = () => {
       </div>
     </article>`).join('');
 };
-const lines = () => Object.entries(cart).map(([k, q]) => { const [id, talle] = k.split('|'); return { k, talle, p: P().find(x => x.id === id), q }; }).filter(l => l.p);
+const lines = () => Object.entries(cart).map(([k, q]) => { const [id, variante] = k.split('::'); return { k, variante, p: P().find(x => x.id === id), q }; }).filter(l => l.p);
 const total = () => lines().reduce((s, l) => s + val(l.p, 'precio') * l.q, 0);
 const renderCart = () => {
   const L = lines();
   $('#count').textContent = L.reduce((s, l) => s + l.q, 0);
   $('#items').innerHTML = L.length ? L.map(l => `
     <div class="item"><div class="mini">${img(l.p)}</div>
-      <div><strong>${name(l.p)}</strong>${l.talle ? ` · ${t('talle')} ${esc(l.talle)}` : ''}<br><span style="white-space:nowrap">${money(l.p)}</span></div>
+      <div><strong>${name(l.p)}</strong>${l.variante ? `<br><small>${esc(varLabel(l.variante))}</small>` : ''}<br><span style="white-space:nowrap">${money(l.p)}</span></div>
       <div class="qty"><button data-q="${esc(l.k)}" data-d="-1" aria-label="-">−</button><span>${l.q}</span><button data-q="${esc(l.k)}" data-d="1" aria-label="+">+</button></div>
     </div>`).join('') : `<p class="empty">${t('empty')}</p>`;
   $('#total').textContent = $('#total2').textContent = fmt(total());
   $('#tocheck').disabled = !L.length;
-  store.set('cart', cart);
+  store.set('cart2', cart);
 };
 const renderPay = () => {
   const opts = region === 'AR' ? [C.cvu && 'cvu', 'mp', 'wa'].filter(Boolean) : ['pp', 'wa'];
@@ -162,7 +167,7 @@ const renderAll = () => { renderStatic(); renderFilters(); renderGrid(); renderC
 // ---------- acciones ----------
 const toast = m => { const n = $('#toast'); n.textContent = m; n.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => n.classList.remove('on'), 1400); };
 const open = id => { ['#cart', '#check', '#detail'].forEach(s => $(s).classList.toggle('on', s === id)); $('#shade').classList.toggle('on', !!id); };
-const add = (id, talle) => { const k = talle ? id + '|' + talle : id; cart[k] = (cart[k] || 0) + 1; renderCart(); toast(t('added')); };
+const add = (id, variante) => { const k = variante ? id + '::' + variante : id; cart[k] = (cart[k] || 0) + 1; renderCart(); toast(t('added')); };
 const showDetail = id => {
   const p = P().find(x => x.id === id); if (!p) return;
   const fotos = p.fotos || [];
@@ -177,7 +182,7 @@ const showDetail = id => {
 document.addEventListener('click', e => {
   const b = e.target.closest('button,#shade'); if (!b) return;
   if (b.id === 'shade' || b.hasAttribute('data-close')) return open(null);
-  if (b.dataset.add) { const s = b.parentNode.querySelector('[data-size]'); return add(b.dataset.add, s && s.value); }
+  if (b.dataset.add) { const p = P().find(x => x.id === b.dataset.add); if (!p) return; const v = chosen(b.parentNode, p); if (v && !p.variantes[v]) return toast(t('nostock')); return add(p.id, v); }
   if (b.dataset.open) return showDetail(b.dataset.open);
   if (b.dataset.f) { filter = b.dataset.f; renderFilters(); renderGrid(); return; }
   if (b.dataset.q) { const k = b.dataset.q; cart[k] = (cart[k] || 0) + Number(b.dataset.d); if (cart[k] <= 0) delete cart[k]; renderCart(); return; }
@@ -196,7 +201,7 @@ $('#form').addEventListener('submit', e => {
   const pay = (document.querySelector('[name=pay]:checked') || {}).value;
   const pedido = 'BC-' + Date.now().toString(36).toUpperCase().slice(-6);
   const resumen = [`${C.nombre} · ${lang === 'en' ? 'Order' : 'Pedido'} ${pedido}`,
-    ...lines().map(l => `${l.q} x ${l.p.nombre[lang]}${l.talle ? ' (' + t('talle') + ' ' + l.talle + ')' : ''} (${money(l.p)})`),
+    ...lines().map(l => `${l.q} x ${l.p.nombre[lang]}${l.variante ? ' (' + varLabel(l.variante) + ')' : ''} (${money(l.p)})`),
     `Total: ${fmt(total())}`, '', `${f.nombre} · ${f.email}${f.tel ? ' · ' + f.tel : ''}`, f.dir, `${lang === 'en' ? 'Payment' : 'Pago'}: ${t(pay)}`].join('\n');
   const wa = waLink(resumen);
   let payUrl = '';
